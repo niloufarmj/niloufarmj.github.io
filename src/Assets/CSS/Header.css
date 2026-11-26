@@ -221,3 +221,53 @@
   }
 
  
+/* =============================================
+   LANGUAGE SWITCH (EN | DE)
+   ============================================= */
+.lang-toggle {
+  float: right;
+  display: inline-flex;
+  margin: 34px 18px 0 0; /* vertically centred with the 80px social icons */
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(13, 13, 24, 0.55);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.lang-option {
+  border: none;
+  background: none;
+  color: #aaa;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lang-option:hover {
+  color: #fff;
+}
+
+.lang-option.active {
+  color: #fff;
+  background: linear-gradient(90deg, var(--grad-1), var(--grad-2));
+  box-shadow: 0 0 12px rgba(164, 46, 207, 0.4);
+}
+
+@media screen and (max-width: 900px) {
+  .lang-toggle {
+    float: none;
+    margin: 14px 12px 0 auto; /* sits just left of the hamburger */
+  }
+
+  .lang-option {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}

@@ -534,28 +534,73 @@
 }
 
 /* ── Responsive ── */
-@media screen and (max-width: 700px) {
-  /* shift the header down + right so it clears the top-left corner border */
+/* mobile prev / next bar — hidden on desktop */
+.carousel-mobile-nav,
+.carousel-pretitle,
+.carousel-subtitle { display: none; }
+
+@media screen and (max-width: 900px), screen and (max-height: 500px) {
+  /* Normal document flow on phones: the shell's .page-content scrolls, nothing is
+     absolutely positioned or vertically centred (that made the slide overflow
+     upwards under the header). Spacing mirrors the Work Experience page. */
+  .projects-carousel-page {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 30px 26px 40px 40px; /* clears the top-left and right corner borders */
+    box-sizing: border-box;
+  }
+
   .carousel-header {
-    top: 34px;
-    left: 30px;
+    position: static;
+    margin: 0 0 34px;
+  }
+
+  .carousel-back-btn {
+    font-size: 1.1em;
+    margin-bottom: 24px;
+  }
+
+  .carousel-pretitle {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--grad-1);
+    margin-bottom: 8px;
   }
 
   .carousel-page-title {
-    font-size: clamp(22px, 7vw, 32px);
+    font-size: clamp(34px, 9vw, 44px);
+    margin: 6px 0 14px;
+    line-height: 1.05;
+    background: linear-gradient(100deg, var(--grad-1) 10%, var(--grad-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .carousel-subtitle {
+    display: block;
+    color: hsl(273, 4%, 62%);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.55;
+    margin: 0;
   }
 
   .carousel-slide {
-    overflow-y: auto;
-    align-items: flex-start;
-    padding: 100px 22px 64px;
+    height: auto;
+    padding: 0;
+    display: block;
   }
 
   /* stack the two boxes; both go full width (fixes the cramped / overlapping video) */
   .carousel-slide-inner {
     flex-direction: column;
     align-items: stretch;
-    gap: 18px;
+    gap: 30px;
     height: auto;
     max-height: none;
   }
@@ -568,17 +613,25 @@
   }
 
   .carousel-info {
-    align-items: center;
-    text-align: center;
-    gap: 10px;
+    align-items: flex-start;
+    text-align: left;
+    gap: 14px;
+    padding-left: 0;
+  }
+
+  .carousel-short-desc {
+    font-size: 14px;
+    line-height: 1.65;
   }
 
   .carousel-more-btn {
-    align-self: center;
+    align-self: flex-start;
+    margin-top: 2px;
   }
 
   .carousel-title {
-    font-size: clamp(20px, 6vw, 28px);
+    font-size: clamp(22px, 6.2vw, 28px);
+    line-height: 1.25;
   }
 
   /* media box keeps a clean 16:9 frame; the video fits inside (no black backing) */
@@ -586,8 +639,40 @@
     aspect-ratio: 16 / 9;
   }
 
-  .carousel-scroll-hint { display: none; }
-  .carousel-dots { right: 6px; }
+  .carousel-scroll-hint,
+  .carousel-dots,
+  .carousel-counter { display: none; }
+
+  .carousel-mobile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 30px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    letter-spacing: 2px;
+    user-select: none;
+  }
+
+  .carousel-mobile-nav button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(164, 46, 207, 0.5);
+    background: rgba(164, 46, 207, 0.08);
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .carousel-mobile-nav button:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  .modal-content { max-height: 85vh; }
 }
 
 @media screen and (max-width: 500px) {

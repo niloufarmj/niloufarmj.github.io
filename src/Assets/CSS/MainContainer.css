@@ -109,6 +109,9 @@
 
   .page-content {
     margin-top: 0;
+    /* keep wide page content from stretching the wrapping flex column past the frame */
+    width: 100%;
+    min-width: 0;
   }
 }
 

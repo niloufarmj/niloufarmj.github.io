@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 import "../Assets/CSS/Education.css";
 import "../Assets/CSS/WorkExperience.css";
 import "../Assets/CSS/Skills.css";
@@ -43,12 +44,13 @@ const SKILLS_DATA = [
   },
   {
     title: "Languages",
-    skills: ["Persian (native)", "English (IELTS Academic 7.5)", "German (A2)"],
+    skills: ["Persian (native)", "English (IELTS Academic 7.5)", "German (B1)"],
   },
 ];
 
 function SkillsPage() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [isExiting, setIsExiting] = useState(false);
 
   const handleBack = () => {
@@ -61,13 +63,12 @@ function SkillsPage() {
       {/* Intro header */}
       <div className="work-intro">
         <button className="edu-back-btn" onClick={handleBack}>
-          ← Home
+          {t("← Home")}
         </button>
-        <span className="edu-pretitle">— TOOLKIT</span>
-        <h1 className="work-page-title">Skills</h1>
+        <span className="edu-pretitle">{t("— TOOLKIT")}</span>
+        <h1 className="work-page-title">{t("Skills")}</h1>
         <p className="edu-subtitle">
-          A full-stack creative-technical stack — from engine internals and shaders to web
-          frameworks and design tools.
+          {t("A full-stack creative-technical stack — from engine internals and shaders to web frameworks and design tools.")}
         </p>
       </div>
 
@@ -77,12 +78,12 @@ function SkillsPage() {
           <div className="skill-card" key={i}>
             <div className="skill-card-header">
               <span className="skill-dot" />
-              <h2 className="skill-card-title">{cat.title}</h2>
+              <h2 className="skill-card-title">{t(cat.title)}</h2>
             </div>
             <div className="skill-chips">
               {cat.skills.map((s, j) => (
                 <span className="skill-chip" key={j}>
-                  {s}
+                  {t(s)}
                 </span>
               ))}
             </div>

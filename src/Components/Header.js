@@ -10,6 +10,8 @@ import youtubeWhite from "../Assets/Media/youtube-white.png";
 import logo from "../Assets/Media/logo.png";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import LanguageToggle from "./LanguageToggle";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const SOCIALS = [
   { href: "https://www.github.com/niloufarmj", gray: githubGray, white: githubWhite, alt: "github" },
@@ -29,6 +31,7 @@ const NAV_LINKS = [
 
 function Header() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [hovered, setHovered] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -57,11 +60,14 @@ function Header() {
         ))}
       </div>
 
+      {/* EN | DE switch — left of the socials on desktop, beside the hamburger on mobile */}
+      <LanguageToggle />
+
       {/* Mobile hamburger button */}
       <button
         className={`hamburger ${menuOpen ? "open" : ""}`}
         onClick={() => setMenuOpen((o) => !o)}
-        aria-label="Toggle menu"
+        aria-label={t("Toggle menu")}
         aria-expanded={menuOpen}
       >
         <span />
@@ -76,7 +82,7 @@ function Header() {
         <nav className="mobile-nav-links">
           {NAV_LINKS.map((l) => (
             <button key={l.path} className="mobile-nav-link" onClick={() => go(l.path)}>
-              {l.label}
+              {t(l.label)}
             </button>
           ))}
         </nav>

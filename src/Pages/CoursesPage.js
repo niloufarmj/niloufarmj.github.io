@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 import "../Assets/CSS/Education.css";
 import "../Assets/CSS/WorkExperience.css";
 import "../Assets/CSS/Courses.css";
@@ -117,6 +118,7 @@ const COURSES_DATA = [
 
 function CoursesPage() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [isExiting, setIsExiting] = useState(false);
   const [expandedItems, setExpandedItems] = useState({});
 
@@ -135,13 +137,12 @@ function CoursesPage() {
       {/* Intro header */}
       <div className="work-intro">
         <button className="edu-back-btn" onClick={handleBack}>
-          ← Home
+          {t("← Home")}
         </button>
-        <span className="edu-pretitle">— ALWAYS LEARNING</span>
-        <h1 className="courses-page-title">Courses &amp; Certificates</h1>
+        <span className="edu-pretitle">{t("— ALWAYS LEARNING")}</span>
+        <h1 className="courses-page-title">{t("Courses & Certificates")}</h1>
         <p className="edu-subtitle">
-          Game development, design, and front-end engineering — each with shipped projects or
-          certificates.
+          {t("Game development, design, and front-end engineering — each with shipped projects or certificates.")}
         </p>
       </div>
 
@@ -159,8 +160,8 @@ function CoursesPage() {
               <div className="course-head">
                 <span className="course-num">{String(index + 1).padStart(2, "0")}</span>
                 <div className="course-title-group">
-                  <h2 className="course-title">{course.title}</h2>
-                  <div className="course-provider">{course.provider}</div>
+                  <h2 className="course-title">{t(course.title)}</h2>
+                  <div className="course-provider">{t(course.provider)}</div>
                 </div>
                 <span className="course-arrow">
                   <ArrowIcon />
@@ -169,7 +170,7 @@ function CoursesPage() {
 
               <div className="course-body" onClick={(e) => e.stopPropagation()}>
                 <div className="course-body-inner">
-                  <p className="course-desc">{course.description}</p>
+                  <p className="course-desc">{t(course.description)}</p>
                   <div className="course-links">
                     {course.links.map((link, lIndex) => (
                       <a
@@ -181,7 +182,7 @@ function CoursesPage() {
                         onClick={(e) => e.stopPropagation()}
                       >
                         {link.type === "github" ? <GithubIcon /> : <LinkIcon />}
-                        <span>{link.label}</span>
+                        <span>{t(link.label)}</span>
                       </a>
                     ))}
                   </div>

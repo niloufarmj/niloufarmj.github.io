@@ -3,6 +3,7 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Grid } from "@mui/material";
 import BioText from "../Components/BioText";
+import { useLanguage } from "../i18n/LanguageContext";
 import "../Assets/CSS/Education.css";
 
 import uniEng from "../Assets/Media/Diplomas/uni - diploma.jpeg";
@@ -15,14 +16,16 @@ const EDUCATION_DATA = [
   {
     title: "Master of Science in Interactive Media",
     explanations: [
-      "• FH Univeristy of Upper Austria, Hagenburg Campus, Upper Austria, Austria",
-      "• Oct 2024 – Present",
-      "• Specialized in Game Development Track"
+      "• FH University of Applied Sciences Upper Austria, Hagenberg Campus, Austria",
+      "• Oct 2024 – 2026 · Completed",
+      "• Specialized in the Game Development track",
+      "• Thesis: an AI tool that generates Unity shaders from natural language"
     ],
-    date: "Oct 2024 – Present",
-    institution: "FH Univeristy of Upper Austria",
-    location: "Hagenburg Campus, Upper Austria, Austria",
-    tag: "Specialized in Game Development Track",
+    date: "Oct 2024 – 2026",
+    institution: "FH University of Applied Sciences Upper Austria",
+    location: "Hagenberg Campus, Upper Austria, Austria",
+    tag: "Game Development Track · Completed",
+    highlight: "Thesis: AI-generated procedural shaders for Unity",
     theme: "purple-theme",
     dotClass: "cyan-dot",
     media: []
@@ -87,6 +90,7 @@ const EDUCATION_DATA = [
 
 function EducationPage() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [isExiting, setIsExiting] = useState(false);
   const [fullscreenImage, setFullscreenImage] = useState(null);
 
@@ -145,28 +149,28 @@ function EducationPage() {
           >
             {/* Back button */}
             <button className="edu-back-btn" onClick={handleBack}>
-              ← Home
+              {t("← Home")}
             </button>
 
             {/* Header section */}
             <div className="edu-header">
-              <span className="edu-pretitle">— BACKGROUND</span>
-              <h1 className="edu-title">Education</h1>
+              <span className="edu-pretitle">{t("— BACKGROUND")}</span>
+              <h1 className="edu-title">{t("Education")}</h1>
               <p className="edu-subtitle">
-                From a top-ranked computer engineering program in Tehran to a Game Development master's in Austria.
+                {t("From a top-ranked computer engineering program in Tehran to a completed Game Development master's in Austria.")}
               </p>
             </div>
 
             {/* Narrative Section - 30% Shorter */}
             <div className="edu-intro-narrative">
               <p>
-                Since high school, my passion for math and physics drove me to excel, consistently ranking first in class and maintaining top grades.
+                {t("Since high school, my passion for math and physics drove me to excel, consistently ranking first in class and maintaining top grades.")}
               </p>
               <p>
-                I placed 700th out of 150,000 candidates in Iran's highly competitive national entrance exam to secure a spot at a top premier university, where I focused on deep engineering knowledge.
+                {t("I placed 700th out of 150,000 candidates in Iran's highly competitive national entrance exam to secure a spot at a top premier university, where I focused on deep engineering knowledge.")}
               </p>
               <p>
-                Now a curious graduate with expertise in game development, graphics programming, and frontend design, I am dedicated to building immersive, interactive experiences.
+                {t("I then completed my MSc in Interactive Media in Austria and now work full-time at FreshFX.")}
               </p>
             </div>
           </div>
@@ -215,18 +219,18 @@ function EducationPage() {
                   >
                     <div className="edu-card-header">
                       <div className="edu-title-group">
-                        <h2 className="edu-card-title">{item.title}</h2>
+                        <h2 className="edu-card-title">{t(item.title)}</h2>
                         <div className="edu-institution">
-                          <span className="inst-highlight">{item.institution}</span>
-                          <span className="inst-sub"> · {item.location}</span>
+                          <span className="inst-highlight">{t(item.institution)}</span>
+                          <span className="inst-sub"> · {t(item.location)}</span>
                         </div>
                       </div>
-                      <div className="edu-date-badge">{item.date}</div>
+                      <div className="edu-date-badge">{t(item.date)}</div>
                     </div>
 
                     {/* Tag badges or stats highlight */}
-                    {item.tag && <div className="edu-track-badge">{item.tag}</div>}
-                    {item.highlight && <div className="edu-stats-highlight">{item.highlight}</div>}
+                    {item.tag && <div className="edu-track-badge">{t(item.tag)}</div>}
+                    {item.highlight && <div className="edu-stats-highlight">{t(item.highlight)}</div>}
 
                     {/* Collapsible detail content */}
                     {isExpanded && (
@@ -240,7 +244,7 @@ function EducationPage() {
 
                             return (
                               <li key={bIndex} className="edu-bullet-item">
-                                <BioText text={cleanText} />
+                                <BioText text={t(cleanText)} />
                               </li>
                             );
                           })}
@@ -275,7 +279,7 @@ function EducationPage() {
                       className="edu-toggle-btn"
                       onClick={(e) => toggleExpand(index, e)}
                     >
-                      {isExpanded ? "↓ collapse" : "→ highlights"}
+                      {isExpanded ? t("↓ collapse") : t("→ highlights")}
                     </button>
                   </div>
                 </div>

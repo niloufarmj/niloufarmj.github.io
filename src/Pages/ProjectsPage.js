@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "../i18n/LanguageContext";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { Player } from "video-react";
@@ -418,6 +419,7 @@ function MediaFullscreen({ item, onClose }) {
 
 /* ── More Info modal (portal → renders at document.body, covers full viewport) ── */
 function ProjectModal({ project, onClose }) {
+  const { t } = useLanguage();
   const [fullscreenItem, setFullscreenItem] = useState(null);
 
   return (
@@ -430,14 +432,14 @@ function ProjectModal({ project, onClose }) {
           <div className="modal-content">
             <button className="modal-close-btn" onClick={onClose}>×</button>
 
-            <h2 className="modal-title">{project.title}</h2>
-            <span className="modal-badge">{project.emoji} {project.category}</span>
+            <h2 className="modal-title">{t(project.title)}</h2>
+            <span className="modal-badge">{project.emoji} {t(project.category)}</span>
 
             {project.explanations && project.explanations.length > 0 && (
               <div className="modal-bullets">
                 {project.explanations.map((text, i) => (
                   <p key={i} style={{ lineHeight: 2.1, overflow: "visible" }}>
-                    <BulletText text={text} />
+                    <BulletText text={t(text)} />
                   </p>
                 ))}
               </div>
@@ -462,7 +464,7 @@ function ProjectModal({ project, onClose }) {
                         <img src={item.src} alt={`${project.title} ${i + 1}`} className="project-media" />
                       )}
                     </TiltFrame>
-                    <button className="media-expand-btn" title="View fullscreen" onClick={() => setFullscreenItem(item)}>⛶</button>
+                    <button className="media-expand-btn" title={t("View fullscreen")} onClick={() => setFullscreenItem(item)}>⛶</button>
                   </div>
                 ))}
               </div>
@@ -526,17 +528,18 @@ function CarouselPreview({ project }) {
 
 /* ── Single carousel slide ── */
 function CarouselSlide({ project, onMoreInfoClick }) {
+  const { t } = useLanguage();
   return (
     <div className="carousel-slide">
       <div className="carousel-slide-inner">
         <div className="carousel-info">
           <span className="carousel-badge">
-            {project.emoji} {project.category}
+            {project.emoji} {t(project.category)}
           </span>
-          <h2 className="carousel-title">{project.title}</h2>
-          <p className="carousel-short-desc">{project.shortDesc}</p>
+          <h2 className="carousel-title">{t(project.title)}</h2>
+          <p className="carousel-short-desc">{t(project.shortDesc)}</p>
           <button className="carousel-more-btn" onClick={onMoreInfoClick}>
-            More Info ↗
+            {t("More Info ↗")}
           </button>
         </div>
         <div className="carousel-preview">
@@ -547,9 +550,14 @@ function CarouselSlide({ project, onMoreInfoClick }) {
   );
 }
 
+/* Same breakpoint as the stacked layout in Projects.css */
+const isPhoneLayout = () =>
+  window.matchMedia("(max-width: 900px), (max-height: 500px)").matches;
+
 /* ── Main page ── */
 function ProjectsPage() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const [bursts, setBursts] = useState([]);
@@ -564,7 +572,12 @@ function ProjectsPage() {
   const activeIndexRef = useRef(0);
   const showModalRef = useRef(false);
 
-  useEffect(() => { activeIndexRef.current = activeIndex; }, [activeIndex]);
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+    // phones scroll the shell; bring each new project back to its top
+    const scroller = document.querySelector(".page-content");
+    if (scroller && isPhoneLayout()) scroller.scrollTo({ top: 0, behavior: "smooth" });
+  }, [activeIndex]);
   useEffect(() => { showModalRef.current = showModal; }, [showModal]);
 
   // Prevent page scroll while on this route
@@ -609,13 +622,20 @@ function ProjectsPage() {
   }, [changeProject]);
 
   // Touch / swipe
-  const touchStartY = useRef(null);
-  const onTouchStart = (e) => { touchStartY.current = e.touches[0].clientY; };
+  // Phones: the page scrolls vertically, so only horizontal swipes change project.
+  // Larger touch screens keep the vertical swipe that mirrors the mouse wheel.
+  const touchStart = useRef(null);
+  const onTouchStart = (e) => {
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
   const onTouchEnd = (e) => {
-    if (touchStartY.current === null || showModalRef.current) return;
-    const diff = touchStartY.current - e.changedTouches[0].clientY;
-    if (Math.abs(diff) > 50) changeProject(diff > 0 ? 1 : -1);
-    touchStartY.current = null;
+    if (touchStart.current === null || showModalRef.current) return;
+    const dx = touchStart.current.x - e.changedTouches[0].clientX;
+    const dy = touchStart.current.y - e.changedTouches[0].clientY;
+    touchStart.current = null;
+    const isPhone = isPhoneLayout();
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) changeProject(dx > 0 ? 1 : -1);
+    else if (!isPhone && Math.abs(dy) > 50) changeProject(dy > 0 ? 1 : -1);
   };
 
   const project = PROJECTS[activeIndex];
@@ -633,9 +653,13 @@ function ProjectsPage() {
           if (mainEl) mainEl.classList.add("page-exit");
           setTimeout(() => navigate("/"), 520);
         }}>
-          ← Home
+          {t("← Home")}
         </div>
-        <h1 className="carousel-page-title">Projects</h1>
+        <span className="carousel-pretitle">— PORTFOLIO</span>
+        <h1 className="carousel-page-title">{t("Projects")}</h1>
+        <p className="carousel-subtitle">
+          {PROJECTS.length} {t("projects across XR, games, AI and the web. Swipe or use the arrows to browse.")}
+        </p>
       </div>
 
       <CarouselSlide
@@ -659,10 +683,28 @@ function ProjectsPage() {
         ))}
       </div>
 
+      <div className="carousel-mobile-nav">
+        <button
+          aria-label={t("Previous project")}
+          disabled={activeIndex === 0}
+          onClick={() => changeProject(-1)}
+        >
+          ‹
+        </button>
+        <span>{activeIndex + 1} / {PROJECTS.length}</span>
+        <button
+          aria-label={t("Next project")}
+          disabled={activeIndex === PROJECTS.length - 1}
+          onClick={() => changeProject(1)}
+        >
+          ›
+        </button>
+      </div>
+
       <div className="carousel-counter">
         {activeIndex + 1} / {PROJECTS.length}
       </div>
-      <div className="carousel-scroll-hint">scroll to navigate</div>
+      <div className="carousel-scroll-hint">{t("scroll to navigate")}</div>
 
       {showModal && (
         <ProjectModal project={project} onClose={() => setShowModal(false)} />

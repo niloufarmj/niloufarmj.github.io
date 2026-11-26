@@ -2,12 +2,17 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import BioText from "../Components/BioText";
+import { useLanguage } from "../i18n/LanguageContext";
 import "../Assets/CSS/Education.css";
 import "../Assets/CSS/WorkExperience.css";
 
 import freshfxLuna from "../Assets/Media/Works/luna-freshfx.PNG";
 import freshfxHellbrunn from "../Assets/Media/Works/hellbrunn-freshfx.PNG";
 import freshfxInnsbruck from "../Assets/Media/Works/Innsbruck_tourismus_freshfx.avif";
+import freshfxArCathedral from "../Assets/Media/Works/ar-cathedral-freshfx.jpg";
+import freshfxWebArF1 from "../Assets/Media/Works/webar-f1-freshfx.jpg";
+import freshfxTanteFrida from "../Assets/Media/Works/tante-frida-freshfx.webp";
+import freshfxCareerKiosk from "../Assets/Media/Works/career-kiosk-freshfx.jpg";
 
 import pawQuants from "../Assets/Media/Works/PawQuants.jpeg";
 import qilin from "../Assets/Media/Works/Qilin.jpeg";
@@ -39,15 +44,21 @@ const WORK_DATA = [
     location: "Salzburg, Austria",
     date: "Jul 2025 — Present",
     details: [
-      "Started as an intern for 4 months, then hired on as a part-time developer.",
-      "Build interactive AI avatars and create custom applications powered by these real-time avatars across Unity and Unreal Engine.",
-      "Built a conversational avatar in Unreal that answers user prompts via a Python RAG backend (socket / HTTP bridge), with state logic for listening → answering → idle and clean Blueprint modules.",
-      "Develop AR apps and Web AR experiences with a focus on immersive, real-time UX.",
-      "Drive AI video-creation prompting with tools like Seedance and Runway, alongside AI-assisted image and content pipelines — evaluating models and iterating prompt design with batch runs and quality checks.",
-      "Shipped Unity features for a public interactive application: scene and state flow, polished UI, media handling and export, and performance tuning.",
+      "Started as an intern, grew into a part-time role, and now work full-time.",
+      "Build real-time interactive installations in Unity (HDRP): computer-vision body tracking, custom shaders and VFX across multi-screen setups, controlled live from a phone web app.",
+      "Develop conversational AI avatars in Unity, Unreal and Electron, connected to LLMs with RAG and tool calling on live data, including 360° panorama tours and tourism data handling.",
+      "Built a management platform that sets up complete avatar systems in different configurations, with AI agents inside it that each handle a different part of the final app.",
+      "Design agentic systems in which specialised agents take care of different sides of a project, from content and data to app logic.",
+      "Work with many cloud and local AI models (LLMs, STT, TTS, image and video generation such as Whisper, Seedance and Runway) and build their API workflows (REST, WebSocket, streaming), deployed and exposed with AWS, Cloudflare and ngrok.",
+      "Create AR experiences for museums and Web AR apps, recently focusing on loading, placing and interacting with 3D objects in the browser.",
+      "Develop VR experiences, including mechanics whithin an immersive VR drone simulation.",
     ],
-    tags: ["Unity", "Unreal", "AR", "Web AR", "AI Avatars", "RAG", "AI Video", "Python", "React.js"],
+    tags: ["Unity", "Unreal", "HDRP", "Agentic AI", "LLMs", "RAG", "STT / TTS", "AI Avatars", "Computer Vision", "AR", "Web AR", "VR", "AI Video", "Python", "AWS", "Cloudflare"],
     media: [
+      { type: "image", src: freshfxArCathedral },
+      { type: "image", src: freshfxWebArF1 },
+      { type: "image", src: freshfxTanteFrida },
+      { type: "image", src: freshfxCareerKiosk },
       { type: "image", src: freshfxLuna },
       { type: "image", src: freshfxHellbrunn },
       { type: "image", src: freshfxInnsbruck },
@@ -177,6 +188,7 @@ const WORK_DATA = [
 
 function JobExperiencePage() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [isExiting, setIsExiting] = useState(false);
   const [fullscreenImage, setFullscreenImage] = useState(null);
 
@@ -198,13 +210,12 @@ function JobExperiencePage() {
       {/* Intro header */}
       <div className="work-intro">
         <button className="edu-back-btn" onClick={handleBack}>
-          ← Home
+          {t("← Home")}
         </button>
-        <span className="edu-pretitle">— CAREER</span>
-        <h1 className="work-page-title">Work Experience</h1>
+        <span className="edu-pretitle">{t("— CAREER")}</span>
+        <h1 className="work-page-title">{t("Work Experience")}</h1>
         <p className="edu-subtitle">
-          Eight roles across XR, game development, and full-stack engineering — from indie Unity
-          titles to real-time Unreal avatars. Click any entry to expand.
+          {t("Eight roles across XR, game development, and full-stack engineering — from indie Unity titles to real-time Unreal avatars. Click any entry to expand.")}
         </p>
       </div>
 
@@ -227,13 +238,13 @@ function JobExperiencePage() {
               >
                 <div className="work-card-header">
                   <div className="work-title-group">
-                    <h2 className="work-card-title">{item.title}</h2>
+                    <h2 className="work-card-title">{t(item.title)}</h2>
                     <div className="work-company">
-                      <span className="work-company-name">{item.company}</span>
-                      <span className="work-company-sub"> · {item.location}</span>
+                      <span className="work-company-name">{t(item.company)}</span>
+                      <span className="work-company-sub"> · {t(item.location)}</span>
                     </div>
                   </div>
-                  <div className="work-date-badge">{item.date}</div>
+                  <div className="work-date-badge">{t(item.date)}</div>
                 </div>
 
                 {/* Collapsible body — animates open/closed via grid-template-rows */}
@@ -242,16 +253,16 @@ function JobExperiencePage() {
                     <ul className="work-bullets-list">
                       {item.details.map((d, bIndex) => (
                         <li key={bIndex} className="work-bullet-item">
-                          <BioText text={d} />
+                          <BioText text={t(d)} />
                         </li>
                       ))}
                     </ul>
 
                     {item.tags && item.tags.length > 0 && (
                       <div className="work-tags">
-                        {item.tags.map((t, tIndex) => (
+                        {item.tags.map((tag, tIndex) => (
                           <span key={tIndex} className="work-tag">
-                            {t}
+                            {t(tag)}
                           </span>
                         ))}
                       </div>
@@ -295,7 +306,7 @@ function JobExperiencePage() {
                 </div>
 
                 <button className="work-toggle-btn" onClick={(e) => toggleExpand(index, e)}>
-                  {isExpanded ? "↓ collapse" : "→ details"}
+                  {isExpanded ? t("↓ collapse") : t("→ details")}
                 </button>
               </div>
             </div>

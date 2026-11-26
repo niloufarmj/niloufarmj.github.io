@@ -9,6 +9,7 @@ import { useEffect, useState, useRef } from "react";
 import { TypeAnimation } from "react-type-animation";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import BioText from "../Components/BioText";
+import { useLanguage } from "../i18n/LanguageContext";
 
 function Particles() {
   const particles = useRef(
@@ -42,6 +43,7 @@ function Particles() {
 function HomePage() {
   const navigate = useNavigate();
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const { lang, t } = useLanguage();
   useScrollReveal();
 
   useEffect(() => {
@@ -74,7 +76,7 @@ function HomePage() {
   };
 
   const bios = [
-    "Computer engineering graduate from Iran with an MS in Interactive Media (Game Development track) at FH Upper Austria — thesis completed and defended. Currently a Unity/Unreal developer at FreshFX, Salzburg, building real-time XR experiences and AI-powered interactive applications. Technical depth meets artistic vision: custom URP shaders, VR mechanics, AI pipelines, immersive storytelling.",
+    "Computer science graduate from Iran with an MSc in Interactive Media (Game Development track) from FH Upper Austria. Now a full-time Unity/Unreal developer at FreshFX, Salzburg, building interactive installations, AI avatars and agentic AI systems.",
     "My Master's thesis built an AI-powered procedural shader generator for Unity — RAG pipelines + LLMs (Gemini, GPT-4o, Claude) generating HLSL shaders from natural language with automated visual quality loops. I'm driven by the intersection of games, art, and emerging tech: XR, generative AI, procedural graphics.",
     "Whether it's a VR alps simulation, an AI chatbot that sculpts shaders on demand, or a Mixed Reality beer pong game — I love building things that feel alive. Let's create something extraordinary together.",
   ];
@@ -118,14 +120,15 @@ function HomePage() {
                     <div className="home-name">Niloufar Moradijam</div>
                     <div className="home-tagline">
                       <TypeAnimation
+                        key={lang}
                         sequence={[
-                          "Game Developer & XR Engineer",
+                          t("Game Developer & XR Engineer"),
                           2200,
-                          "AI x Art x Interactive Tech",
+                          t("AI x Art x Interactive Tech"),
                           2000,
-                          "Unity · Unreal · Shaders · VR",
+                          t("Unity · Unreal · Shaders · VR"),
                           2000,
-                          "Game Developer & XR Engineer",
+                          t("Game Developer & XR Engineer"),
                           500,
                         ]}
                         wrapper="span"
@@ -145,7 +148,7 @@ function HomePage() {
                             className={`reveal reveal-delay-${i + 1}`}
                             style={{ textAlign: "justify" }}
                           >
-                            <BioText text={text} />
+                            <BioText text={t(text)} />
                           </p>
                         ))}
                       </div>
@@ -156,7 +159,7 @@ function HomePage() {
             </Grid>
 
             {/* Right: Menu (renders its own Grid item internally) */}
-            <Menu align="right" lg={3} xl={3} title={menuData.title} items={menuData.items} />
+            <Menu align="right" lg={3} xl={3} title={t(menuData.title)} items={menuData.items.map((it) => ({ ...it, title: t(it.title) }))} />
 
           </Grid>
         </ThemeProvider>

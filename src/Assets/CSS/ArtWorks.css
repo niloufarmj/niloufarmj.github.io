@@ -1,0 +1,328 @@
+/* =============================================
+   ART WORKS — tabbed masonry gallery + lightbox
+   (shares the Education container + Work intro styles)
+   ============================================= */
+
+.art-page-title {
+  font-size: clamp(34px, 4.2vw, 58px);
+  font-weight: 700;
+  margin: 6px 0 14px 0;
+  letter-spacing: -0.5px;
+  line-height: 1.05;
+  background: linear-gradient(100deg, var(--grad-2) 10%, #e07bf0 55%, var(--grad-1) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Tabs ── */
+.art-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.art-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(13, 13, 24, 0.45);
+  backdrop-filter: blur(8px);
+  color: #bbb;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease, transform 0.25s ease;
+}
+
+.art-tab:hover {
+  color: #fff;
+  border-color: rgba(47, 140, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.art-tab.active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--grad-1), var(--grad-2));
+  box-shadow: 0 0 18px rgba(164, 46, 207, 0.35);
+}
+
+.art-tab-count {
+  font-size: 11px;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.art-tab.active .art-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Collection header ── */
+.art-collection-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  animation: art-fade-up 0.4s ease both;
+}
+
+.art-collection-title {
+  color: whitesmoke;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.art-collection-blurb {
+  color: hsl(273, 4%, 62%);
+  font-size: 15px;
+  font-weight: 300;
+  margin: 0;
+}
+
+.art-more-link {
+  color: var(--grad-1);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 18px;
+  border: 1px solid rgba(47, 140, 255, 0.3);
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.art-more-link:hover {
+  background: rgba(47, 140, 255, 0.1);
+  border-color: rgba(47, 140, 255, 0.7);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ── Masonry grid (CSS columns keep each artwork's real proportions) ── */
+.art-masonry {
+  column-count: 4;
+  column-gap: 16px;
+}
+
+.art-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(13, 13, 24, 0.5);
+  cursor: zoom-in;
+  break-inside: avoid;
+  opacity: 0;
+  animation: art-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.art-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.art-tile:hover {
+  border-color: rgba(164, 46, 207, 0.6);
+  box-shadow: 0 0 0 1px rgba(164, 46, 207, 0.4), 0 0 26px rgba(164, 46, 207, 0.3),
+    0 0 50px rgba(47, 140, 255, 0.12);
+  transform: translateY(-3px);
+}
+
+.art-tile:hover img {
+  transform: scale(1.06);
+  filter: saturate(1.1);
+}
+
+.art-tile-shade {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 12px 14px;
+  background: linear-gradient(to top, rgba(8, 8, 16, 0.75) 0%, rgba(8, 8, 16, 0) 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: #fff;
+  pointer-events: none;
+}
+
+.art-tile:hover .art-tile-shade,
+.art-tile:focus-visible .art-tile-shade {
+  opacity: 1;
+}
+
+.art-tile-zoom {
+  font-size: 16px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+}
+
+/* ── 3D model videos ── */
+.art-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.art-video-card {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(13, 13, 24, 0.55);
+  opacity: 0;
+  animation: art-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.art-video-card:hover {
+  border-color: rgba(47, 140, 255, 0.45);
+  box-shadow: 0 0 26px rgba(47, 140, 255, 0.15);
+}
+
+.art-video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+
+.art-video-card figcaption {
+  padding: 12px 16px;
+  color: #ddd;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+@keyframes art-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Lightbox ── */
+.art-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 4, 10, 0.94);
+  backdrop-filter: blur(6px);
+  animation: art-lb-in 0.25s ease both;
+  cursor: zoom-out;
+}
+
+@keyframes art-lb-in { from { opacity: 0; } to { opacity: 1; } }
+
+.art-lb-img {
+  max-width: 84vw;
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px rgba(164, 46, 207, 0.6), 0 0 40px rgba(164, 46, 207, 0.35);
+  cursor: default;
+  animation: art-lb-zoom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes art-lb-zoom { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.art-lb-nav,
+.art-lb-close {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #eee;
+  cursor: pointer;
+  border-radius: 50%;
+  line-height: 1;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.art-lb-nav:hover,
+.art-lb-close:hover {
+  background: rgba(164, 46, 207, 0.3);
+  border-color: rgba(164, 46, 207, 0.7);
+}
+
+.art-lb-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  font-size: 26px;
+}
+
+.art-lb-nav.prev { left: 24px; }
+.art-lb-nav.next { right: 24px; }
+
+.art-lb-close {
+  top: 20px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  font-size: 24px;
+}
+
+.art-lb-counter {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  letter-spacing: 2.5px;
+}
+
+/* ── Responsive ── */
+@media screen and (max-width: 1100px) {
+  .art-masonry { column-count: 3; }
+}
+
+@media screen and (max-width: 700px) {
+  .art-container { padding-right: 24px; } /* clear the right corner border */
+
+  .art-tabs { gap: 8px; margin-bottom: 24px; }
+  .art-tab { padding: 8px 14px; font-size: 13px; }
+
+  .art-masonry { column-count: 2; column-gap: 12px; }
+  .art-tile { margin-bottom: 12px; border-radius: 10px; }
+
+  /* no hover on touch devices */
+  .art-tile-shade { display: none; }
+
+  .art-video-grid { grid-template-columns: 1fr; gap: 16px; }
+
+  .art-lb-img { max-width: 94vw; max-height: 78vh; }
+  .art-lb-nav { top: auto; bottom: 18px; transform: none; width: 44px; height: 44px; }
+  .art-lb-nav.prev { left: calc(50% - 90px); }
+  .art-lb-nav.next { right: calc(50% - 90px); }
+  .art-lb-counter { bottom: 32px; }
+}

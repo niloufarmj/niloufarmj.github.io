@@ -3,7 +3,7 @@ import { Grid } from "@mui/material";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 
-function StarBurst({ x, y, onDone }) {
+export function StarBurst({ x, y, onDone }) {
   useEffect(() => {
     const t = setTimeout(onDone, 750);
     return () => clearTimeout(t);
