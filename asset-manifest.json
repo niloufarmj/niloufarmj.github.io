@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.c010b295.css",
-    "main.js": "/static/js/main.e0af09fe.js",
+    "main.css": "/static/css/main.eaf1ef58.css",
+    "main.js": "/static/js/main.a39d81a4.js",
     "static/js/787.676fbc64.chunk.js": "/static/js/787.676fbc64.chunk.js",
     "static/media/HolyMountain.mp4": "/static/media/HolyMountain.7b66fb94df635f3f26b3.mp4",
     "static/media/thesis-texttoshader.mp4": "/static/media/thesis-texttoshader.105add374277506ba005.mp4",
@@ -44,7 +44,9 @@
     "static/media/5.jpeg": "/static/media/5.24062b7a6b81ca4ee18b.jpeg",
     "static/media/متوسطه - مدرک.jpg": "/static/media/متوسطه - مدرک.98fd736e30923b8443e7.jpg",
     "static/media/1.jpeg": "/static/media/1.214fc0ab6f90189350e3.jpeg",
+    "static/media/webar-f1-freshfx.jpg": "/static/media/webar-f1-freshfx.a1d0ef2b11cb1047fde3.jpg",
     "static/media/3.jpg": "/static/media/3.cd5c3839799a4053d86c.jpg",
+    "static/media/ar-cathedral-freshfx.jpg": "/static/media/ar-cathedral-freshfx.93facc5a856a6209e9cd.jpg",
     "static/media/دانشگاه - مدرک.jpg": "/static/media/دانشگاه - مدرک.88c0545438a94b6f644d.jpg",
     "static/media/5.jpg": "/static/media/5.0b821cb802fb27288221.jpg",
     "static/media/me.jpeg": "/static/media/me.488bdd048df4628b6fdc.jpeg",
@@ -62,6 +64,7 @@
     "static/media/7.jpg": "/static/media/7.fb6c7a021526252d3fb7.jpg",
     "static/media/Innsbruck_tourismus_freshfx.avif": "/static/media/Innsbruck_tourismus_freshfx.61801940854d5c85dd73.avif",
     "static/media/morning.jpg": "/static/media/morning.65fc044af47a682ad463.jpg",
+    "static/media/tante-frida-freshfx.webp": "/static/media/tante-frida-freshfx.eb462d8908a03b628599.webp",
     "static/media/6.jpg": "/static/media/6.2f5347c4ab869b661efb.jpg",
     "static/media/chandkhaan1.jpg": "/static/media/chandkhaan1.471dcd3e8af5394975b6.jpg",
     "static/media/homepage.png": "/static/media/homepage.ea11beccf60ad175046b.png",
@@ -69,6 +72,7 @@
     "static/media/communitypage.png": "/static/media/communitypage.bf19ebaa80885f83d464.png",
     "static/media/chandkhaan4.jpg": "/static/media/chandkhaan4.2c6c0392bae2ae107964.jpg",
     "static/media/chandkhaan3.jpg": "/static/media/chandkhaan3.d324f69def9d01c2bb05.jpg",
+    "static/media/career-kiosk-freshfx.jpg": "/static/media/career-kiosk-freshfx.1acb1eb630d4e9fe2f24.jpg",
     "static/media/userprofile.png": "/static/media/userprofile.b522e1047b8ac165febb.png",
     "static/media/4.jpeg": "/static/media/4.83b6a76c0676200b9921.jpeg",
     "static/media/mart1.jpg": "/static/media/mart1.45d419b855b03ad3c3ff.jpg",
@@ -87,12 +91,12 @@
     "static/media/Qilin.jpeg": "/static/media/Qilin.4ff2b988b544412f11fc.jpeg",
     "static/media/youtube-white.png": "/static/media/youtube-white.5e904be60b911dc3331f.png",
     "index.html": "/index.html",
-    "main.c010b295.css.map": "/static/css/main.c010b295.css.map",
-    "main.e0af09fe.js.map": "/static/js/main.e0af09fe.js.map",
+    "main.eaf1ef58.css.map": "/static/css/main.eaf1ef58.css.map",
+    "main.a39d81a4.js.map": "/static/js/main.a39d81a4.js.map",
     "787.676fbc64.chunk.js.map": "/static/js/787.676fbc64.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.c010b295.css",
-    "static/js/main.e0af09fe.js"
+    "static/css/main.eaf1ef58.css",
+    "static/js/main.a39d81a4.js"
   ]
 }
